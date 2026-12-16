@@ -5,12 +5,6 @@ import java.util.Scanner;
 public class DayFour extends Solver {
   public ArrayList<String> input = new ArrayList<>();
 
-  public static final Character RED_CHARACTER = 'r';
-  public static final Character ORANGE_CHARACTER = 'o';
-  public static final Character YELLOW_CHARACTER = 'y';
-  public static final Character GREEN_CHARACTER = 'g';
-  public static final Character BLUE_CHARACTER = 'b';
-  public static final Character VIOLET_CHARACTER = 'v';
   public static final Character UNDETERMINED_CHARACTER = '?';
 
   public DayFour(File file) {
@@ -69,6 +63,7 @@ public class DayFour extends Solver {
       }
     }
 
+    // O(m), where m is the length of the barcode
     return true;
   }
 
@@ -77,30 +72,41 @@ public class DayFour extends Solver {
     int nTotalInst = 0;
 
     for (String barcode : input) {
-
       // Min. will always be the no. of non repeating determined chars in the barcode
       for (int nInst = 1; nInst <= barcode.length(); nInst++) {
         StringBuilder pattern = new StringBuilder("");
-        // Example: r??g??r
-        // Pattern: r
 
         if (buildPattern(barcode, pattern, nInst)) {
           // System.out.println("Barcode: " + barcode + " Pattern: " + pattern + " Length: " + nInst);
-
           nTotalInst += nInst;
           break;
         }
-
-        // System.out.println(pattern + " Pattern length: " + nInst);
       }
     }
 
+    // O(n * m^2), where n is the no. of barcodes and m is the length of the barcode
     return nTotalInst;
   }
 
   @Override
   public Object solve2() {
-    int nInst = 0;
-    return nInst;
+    int nTotalInst = 0;
+
+    String barcode = String.join("", this.input);
+    // System.out.println(barcode);
+
+    // Min. will always be the no. of non repeating determined chars in the barcode
+    for (int nInst = 1; nInst <= barcode.length(); nInst++) {
+      StringBuilder pattern = new StringBuilder("");
+
+      if (buildPattern(barcode, pattern, nInst)) {
+        // System.out.println("Barcode: " + barcode + " Pattern: " + pattern + " Length: " + nInst);
+        nTotalInst += nInst;
+        break;
+      }
+    }
+
+    // O((n * m)^2), where n is the no. of barcodes and m is the length of the barcode
+    return nTotalInst;
   }
 }
