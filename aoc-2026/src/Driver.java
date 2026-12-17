@@ -14,6 +14,7 @@ public class Driver {
         case 2 -> new DayTwo(file);
         case 3 -> new DayThree(file);
         case 4 -> new DayFour(file);
+        case 5 -> new DayFive(file);
         // case 2 -> new DayTwo(file);
         // case 2 -> new DayTwo(file);
         // case 2 -> new DayTwo(file);
