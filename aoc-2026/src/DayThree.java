@@ -38,19 +38,6 @@ public class DayThree extends Solver {
     }
   }
 
-  public record Coordinate(int x, int y) {}
-
-  public boolean searchDirection(Coordinate startPos, Coordinate currPos, Coordinate dirVector) {
-    boolean res = false;
-
-    for (int i = currPos.x ; i < n ; i += dirVector.x) {
-      for (int j = currPos.y ; j < n ; j += dirVector.y) {
-
-      }
-    }
-    return res;
-  }
-
   @Override
   public Object solve2() {
     int nSquares = 0;
@@ -90,7 +77,7 @@ public class DayThree extends Solver {
           // i + nM, j + nL
           // i + nM + nL, j + nL - nM
           // i + nL, j - nM
-        } else continue;
+        }
       }
     }
 
@@ -108,9 +95,7 @@ public class DayThree extends Solver {
         if (c.equals(TREE_CHARACTER)) {
           int nLength = 1;
 
-          while (true) {
-            if (nLength + i >= n || nLength + j >= n) { break; }
-
+          while (nLength + i >= n || nLength + j >= n) {
             if (
               this.input[i + nLength][j].equals(TREE_CHARACTER) &&
               this.input[i + nLength][j + nLength].equals(TREE_CHARACTER) &&
@@ -121,7 +106,7 @@ public class DayThree extends Solver {
 
             nLength++;
           }
-        } else continue;
+        }
       }
     }
 

@@ -22,20 +22,6 @@ public class DayFour extends Solver {
     }
   }
 
-  public static boolean hasSameChars(String str) {
-    if (str == null || str.isEmpty()) {
-      return false;
-    }
-
-    char first = str.charAt(0);
-    for (int i = 1; i < str.length(); i++) {
-      if (str.charAt(i) != first) {
-        return false;
-      }
-    }
-    return true;
-  }
-
   public boolean buildPattern(String barcode, StringBuilder pattern, int n) {
     for (int i = 0; i < barcode.length(); i += n) {
       String currSeq = barcode.substring(i, Math.min(i + n, barcode.length()));
@@ -72,9 +58,9 @@ public class DayFour extends Solver {
     int nTotalInst = 0;
 
     for (String barcode : input) {
-      // Min. will always be the no. of non repeating determined chars in the barcode
+      // Min. will always be the no. of non-repeating determined chars in the barcode
       for (int nInst = 1; nInst <= barcode.length(); nInst++) {
-        StringBuilder pattern = new StringBuilder("");
+        StringBuilder pattern = new StringBuilder();
 
         if (buildPattern(barcode, pattern, nInst)) {
           // System.out.println("Barcode: " + barcode + " Pattern: " + pattern + " Length: " + nInst);
@@ -95,9 +81,9 @@ public class DayFour extends Solver {
     String barcode = String.join("", this.input);
     // System.out.println(barcode);
 
-    // Min. will always be the no. of non repeating determined chars in the barcode
+    // Min. will always be the no. of non-repeating determined chars in the barcode
     for (int nInst = 1; nInst <= barcode.length(); nInst++) {
-      StringBuilder pattern = new StringBuilder("");
+      StringBuilder pattern = new StringBuilder();
 
       if (buildPattern(barcode, pattern, nInst)) {
         // System.out.println("Barcode: " + barcode + " Pattern: " + pattern + " Length: " + nInst);

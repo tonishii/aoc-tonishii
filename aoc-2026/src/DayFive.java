@@ -1,11 +1,5 @@
 import java.io.File;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Queue;
-import java.util.Scanner;
-import java.util.Set;
+import java.util.*;
 
 public class DayFive extends Solver {
   public String input;
@@ -36,7 +30,7 @@ public class DayFive extends Solver {
     // System.out.println(inst);
 
     if (inst.matches("\\d+")) {
-      if (value == "0") {
+      if (Objects.equals(value, "0")) {
         res = inst;
       } else {
         res = value + inst;
@@ -71,15 +65,15 @@ public class DayFive extends Solver {
     Node currNode = queue.poll();
 
     if (currNode.depth < maxDepth)
-    for (String inst : instList) {
-      String newVal = parseInstruction(inst, currNode.text);
+      for (String inst : instList) {
+        String newVal = parseInstruction(inst, currNode.text);
 
-      // System.out.println("Depth: " + currNode.depth + " Instruction: " + inst + " I. Value: " + currNode.text + " Result: " + newVal);
-      if (!visited.contains(newVal)) {
-        visited.add(newVal);
-        queue.add(new Node(newVal, currNode.depth + 1));
+        // System.out.println("Depth: " + currNode.depth + " Instruction: " + inst + " I. Value: " + currNode.text + " Result: " + newVal);
+        if (!visited.contains(newVal)) {
+          visited.add(newVal);
+          queue.add(new Node(newVal, currNode.depth + 1));
+        }
       }
-    }
 
     bfsInst(queue, visited, instList, maxDepth);
   }
@@ -111,8 +105,7 @@ public class DayFive extends Solver {
 
   @Override
   public Object solve() {
-    ArrayList<String> instList = new ArrayList<>();
-    instList.addAll(Arrays.asList(input.split(" ")));
+    ArrayList<String> instList = new ArrayList<>(Arrays.asList(input.split(" ")));
 
     Queue<Node> queue = new ArrayDeque<>();
     HashSet<String> visited = new HashSet<>();
@@ -133,8 +126,7 @@ public class DayFive extends Solver {
 
   @Override
   public Object solve2() {
-    ArrayList<String> instList = new ArrayList<>();
-    instList.addAll(Arrays.asList(input.split(" ")));
+    ArrayList<String> instList = new ArrayList<>(Arrays.asList(input.split(" ")));
 
     Queue<String> queue = new ArrayDeque<>();
     HashSet<String> visited = new HashSet<>();

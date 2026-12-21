@@ -60,7 +60,7 @@ public class DayTwo extends Solver {
       }
 
       // System.out.println(maxColor + ": " + maxDistance + " " + programCount + " " + distance);
-      programCount.compute(maxColor, (key, val) -> (val > 1) ? val - 1 : null);
+      programCount.compute(maxColor, (_, val) -> (val > 1) ? val - 1 : null);
       distance += maxDistance;
     }
 
@@ -75,7 +75,7 @@ public class DayTwo extends Solver {
     ArrayList<>(Arrays.asList(this.input.split("")));
     int distance = 1;
 
-    while (programSeq.size() > 0) {
+    while (!programSeq.isEmpty()) {
       String currWaypoint = String.valueOf(waypointSeq.charAt(distance %
       waypointSeq.length()));
       // System.out.println(currWaypoint + " " + distance + " " + programSeq);

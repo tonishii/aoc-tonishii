@@ -33,9 +33,8 @@ public class DayOne extends Solver {
     map = map.entrySet().stream().sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
     .limit(3).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) -> e1, LinkedHashMap::new));
 
-    Integer res = map.keySet().stream()
-        .reduce(1, (a, b) -> a * b);
-    return res;
+      return map.keySet().stream()
+          .reduce(1, (a, b) -> a * b);
   }
 
   @Override
@@ -48,9 +47,8 @@ public class DayOne extends Solver {
     map = map.entrySet().stream().sorted(Map.Entry.comparingByValue())
     .limit(3).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) -> e1, LinkedHashMap::new));
 
-    Integer res = map.keySet().stream()
-        .reduce(1, (a, b) -> a * b);
-    return res;
+      return map.keySet().stream()
+          .reduce(1, (a, b) -> a * b);
   }
 
 }
